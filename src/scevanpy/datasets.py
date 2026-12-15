@@ -98,16 +98,17 @@ def simulate_cna_dataset(
     is_sig = np.isin(gene_names, list(sig_set))
     rates[is_sig, :n_normal] *= 6.0
 
-    # Shared clonal CNAs across both tumor subclones: chr 7 gain, chr 10 loss
-    rates[chrs == 7, n_normal:] *= 2.5
-    rates[chrs == 10, n_normal:] *= 0.35
+    # Shared clonal CNAs across both tumor subclones (stronger than subclone-only events)
+    rates[chrs == 7, n_normal:] *= 2.8
+    rates[chrs == 8, n_normal:] *= 2.5
+    rates[chrs == 10, n_normal:] *= 0.25
+    rates[chrs == 12, n_normal:] *= 2.5
 
-    # Subclone-specific CNAs: subclone 1 has chr 1 gain, subclone 2 has chr 3 gain & chr 13 loss
+    # Subclone-specific CNAs: subclone 1 has chr 1 gain, subclone 2 has chr 3 loss
     s1_start, s1_end = n_normal, n_normal + n_subclone1
     s2_start, s2_end = s1_end, n_cells
-    rates[chrs == 1, s1_start:s1_end] *= 2.6
-    rates[chrs == 3, s2_start:s2_end] *= 2.6
-    rates[chrs == 13, s2_start:s2_end] *= 0.30
+    rates[chrs == 1, s1_start:s1_end] *= 2.4
+    rates[chrs == 3, s2_start:s2_end] *= 0.30
 
     counts_gc = rng.poisson(rates).astype(np.float32)
 
