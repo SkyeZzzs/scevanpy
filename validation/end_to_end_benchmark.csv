@@ -1,0 +1,4 @@
+benchmark,r_sec,py_sec,speedup,cna_pearson_r,tumor_normal_ari,tumor_normal_f1,extra_metric
+MGH106 full pipeline (16 cores),188.325,5.545,33.96,1.0,1.0,1.0,"n_sub=3, sub_ARI=0.8628"
+MGH106 full pipeline (1 core),249.853,51.572,4.84,1.0,1.0,1.0,n_sub=3
+HNSCC26 multi-sample (16 cores),67.157,1.381,48.61,,1.0,,"primary_ARI=1.0000, lymph_ARI=1.0000, oh_bands=37"
