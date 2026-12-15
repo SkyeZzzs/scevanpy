@@ -1,0 +1,38 @@
+# Upstream reference clone and downloaded external benchmark archives
+_reference/
+
+# Python build / cache artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+build/
+dist/
+*.whl
+
+# Numba JIT disk cache
+*.nbc
+*.nbi
+.numba_cache/
+
+# Test & coverage caches
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local validation temporary outputs & large R binaries
+validation/tmp/
+validation/r_out/
+validation/*.RData
+validation/*.rds
+validation/*.log
+validation/*.out
+nohup.out
+
+# Editor / OS clutter
+.DS_Store
+.vscode/
+.idea/
+*.swp
