@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import unittest
 
 import numba
@@ -75,10 +76,13 @@ class TestDataLoaderAndThreads(unittest.TestCase):
 
     def test_thread_context(self) -> None:
         orig = int(numba.get_num_threads())
-        self.assertEqual(resolve_n_jobs(4), 4)
+        upper = max(1, min(int(numba.config.NUMBA_NUM_THREADS), os.cpu_count() or 1))
+        expected = min(4, upper)
+        self.assertEqual(resolve_n_jobs(1), 1)
+        self.assertEqual(resolve_n_jobs(4), expected)
         with scevan_threads(4) as active:
-            self.assertEqual(active, 4)
-            self.assertEqual(int(numba.get_num_threads()), 4)
+            self.assertEqual(active, expected)
+            self.assertEqual(int(numba.get_num_threads()), expected)
         self.assertEqual(int(numba.get_num_threads()), orig)
 
 
