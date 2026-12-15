@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "scevanpy"
 version = "0.1.0"
-description = "Fast pure-Python single-cell CNA inference, malignant/normal classification, and subclonal structure analysis (algorithmically aligned with SCEVAN v1.0.3)"
+description = "A pure-Python implementation of SCEVAN with the same algorithm and workflow, compatible with Scanpy."
 readme = "README.md"
 license = "GPL-2.0-or-later"
 license-files = ["LICENSE"]

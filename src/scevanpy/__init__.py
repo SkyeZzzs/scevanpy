@@ -1,4 +1,4 @@
-"""scevanpy: Fast pure-Python single-cell CNA and subclone inference."""
+"""scevanpy: A pure-Python implementation of SCEVAN with the same algorithm and workflow, compatible with Scanpy."""
 
 from __future__ import annotations
 

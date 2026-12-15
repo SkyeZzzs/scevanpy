@@ -90,7 +90,7 @@
 1. **细胞初级过滤（注意原版触发条件细节，`preProcessing.R:82-89`）**：
    * 统计每个细胞非零表达基因数 `genes_raw = (X > 0).sum(axis=0)`。
    * 若 `(genes_raw > 200).sum() == 0`，报错停止。
-   * **原版精确规则**：`if (genes_raw < 100).sum() > 1:` 才剔除所有 `genes_raw < 200` 的细胞！（可默认保持原版公式一致，或提供 `strict_filter=False` 选项）。
+   * **原版精确规则**：`if (genes_raw < 100).sum() > 1:` 才剔除所有 `genes_raw < 200` 的细胞（严格保持与原版 `preProcessing.R` 单一逻辑完全一致，不额外引入偏离原版的过滤分支）。
 2. **基因检出率过滤（`preProcessing.R:91-101`）**：
    * `der = (X > 0).sum(axis=1) / n_cells`（默认 `perc_genes = 10` 即比例 `0.10`）。
    * 若 `(der > perc_genes).sum() > 7000`，保留 `der > perc_genes` 的基因；否则判定为 `"low data quality"`，令 `perc_genes = perc_genes - 0.05`（注意当用户传 `perc_genes < 0.05` 时需防止负阈值），再保留 `der > perc_genes` 的基因。
@@ -248,7 +248,7 @@
    * `annoteBandOncoHeat`：结合 `biomartGeneInfo` 生成染色体条带（如 `7 (p22.3-q36.3)`）× 亚克隆的变异矩阵 `oncoHeat`。**若检测到任意两个亚克隆在 `oncoHeat` 上的行完全相同，自动将编号较大的亚克隆合并入较小亚克隆，并重新执行一次逐亚克隆分割与差异比对**！
 4. **亚克隆差异表达与 GSEA 通路富集（`genesDE` + `pathwayAnalysis`，`testFunc.R:753-908`）**：
    * `genesDE`：对亚克隆特异变异区段内的基因，在该亚克隆 vs 其余肿瘤细胞间做双样本 **Welch `t.test`**（直接用矩阵化均值、方差和 Welch-Satterthwaite 自由度公式向量化计算 `fc` 与 `-log10(p_value)`，比 R 逐基因 `mclapply` 快百倍）。
-   * `pathwayAnalysis`（设为可选开关 `do_pathway=False/True`，避免无谓拖慢不需要富集图的用户）：按 `rankData = mean(sub) - mean(others)` 排序，用 Numba 多核置换检验对内置 `pathwaysH` / `pathwaysHmouse`（`15 <= size <= 500`, `nPerm = 10000`）计算 `ES`、`NES`、`pval`、`padj (BH)`。
+   * `pathwayAnalysis`（默认 `do_pathway=True`，完整复现原版 R 流程）：按 `rankData = mean(sub) - mean(others)` 排序，用 Numba 多核置换检验对内置 `pathwaysH` / `pathwaysHmouse`（`15 <= size <= 500`, `nPerm = 10000`）计算 `ES`、`NES`、`pval`、`padj (BH)`。
 
 ---
 
@@ -317,7 +317,7 @@ sv.tl.scevan(
     ngenes_chr=5,
     perc_genes=10.0,
     fixed_normal_cells=False,
-    do_pathway=False,        # 可选开启亚克隆 Reactome GSEA
+    do_pathway=True,         # 默认完整运行亚克隆 Reactome GSEA（与原版 R 一致）
     n_jobs=16,               # 同时约束 Numba 与 OpenBLAS/MKL 线程数
     key_added="scevan",
 )
@@ -340,7 +340,7 @@ sv.tl.scevan(
   [project]
   name = "scevanpy"
   version = "0.1.0"
-  description = "Fast pure-Python single-cell CNA, tumor classification, and subclone inference (algorithmically aligned with SCEVAN)"
+  description = "A pure-Python implementation of SCEVAN with the same algorithm and workflow, compatible with Scanpy."
   readme = "README.md"
   license = { text = "GPL-2.0-or-later" }
   requires-python = ">=3.11"
