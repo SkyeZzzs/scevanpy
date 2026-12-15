@@ -68,7 +68,7 @@ def simulate_cna_dataset(
     sig_genes: list[str] = []
     for k in ("immune", "Tcell", "stromal"):
         if k in gs_dict:
-            sig_genes.extend(gs_dict[k][:25])
+            sig_genes.extend(gs_dict[k][:50])
     sig_set = set(sig_genes)
 
     selected_frames = []
