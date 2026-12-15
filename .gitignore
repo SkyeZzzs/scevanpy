@@ -1,5 +1,6 @@
-# Upstream reference clone and downloaded external benchmark archives
+# Upstream reference clone, internal spec, and downloaded external benchmark archives
 _reference/
+/SCEVANPY_PROJECT_SPEC.md
 
 # Python build / cache artifacts
 __pycache__/
