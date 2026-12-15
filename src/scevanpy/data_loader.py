@@ -41,8 +41,8 @@ def _load_ensdb_cached(org: str) -> pd.DataFrame:
                     "seqnames": "int32",
                     "start": "int64",
                     "end": "int64",
-                    "gene_id": "string",
-                    "gene_name": "string",
+                    "gene_id": "object",
+                    "gene_name": "object",
                 },
                 keep_default_na=False,
             )
@@ -62,7 +62,7 @@ def _load_biomart_cached() -> pd.DataFrame:
             df = pd.read_csv(
                 fh,
                 sep="\t",
-                dtype={"geneSymbol": "string", "band": "string"},
+                dtype={"geneSymbol": "object", "band": "object"},
                 keep_default_na=False,
             )
     return df
